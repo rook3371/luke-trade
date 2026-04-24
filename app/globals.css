@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e0c06a;
+  --gold-pale: #f0d898;
+  --gold-dim: rgba(201,168,76,0.12);
+  --gold-border: rgba(201,168,76,0.25);
+  --bg: #0c0c0c;
+  --bg-alt: #111111;
+  --bg-card: #161616;
+  --border: rgba(255,255,255,0.07);
+  --border-gold: rgba(201,168,76,0.25);
+  --text-primary: #f2ede6;
+  --text-secondary: #a89e92;
+  --text-muted: #5c5650;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 400;
+  line-height: 1.9;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Gold text ── */
+.text-gold { color: var(--gold); }
+.text-primary { color: var(--text-primary); }
+.gold-gradient {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-pale) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Eyebrow label ── */
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ── Section wrapper ── */
+.section-inner {
+  width: 100%;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+@media (min-width: 768px) {
+  .section-inner { padding-left: 40px; padding-right: 40px; }
+}
+
+/* ── Heading styles ── */
+.h1 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(28px, 4.5vw, 52px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+.h2 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+.h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+/* ── Body text ── */
+.body-lead {
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 2;
+  color: var(--text-secondary);
+}
+.body-base {
+  font-size: clamp(14px, 1.4vw, 16px);
+  line-height: 1.95;
+  color: var(--text-secondary);
+}
+
+/* ── Primary CTA button ── */
+.btn-cta {
+  display: inline-block;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #0c0c0c;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  padding: 18px 52px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-cta:hover {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-pale) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(201,168,76,0.3);
+}
+
+/* ── Outline button ── */
+.btn-outline {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-border);
+  padding: 12px 28px;
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+.btn-outline:hover {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+}
+
+/* ── Card ── */
+.card-base {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 28px 32px;
+  transition: border-color 0.3s;
+}
+.card-base:hover { border-color: var(--border-gold); }
+
+.card-gold {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  padding: 28px 32px;
+}
+
+/* ── Image frame ── */
+.img-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.img-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border-gold);
+  pointer-events: none;
+}
+
+/* ── Section divider ── */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
+  margin: 0;
+}
+
+/* ── Quote bar ── */
+.quote-bar {
+  border-left: 2px solid var(--gold);
+  padding: 16px 24px;
+  background: var(--gold-dim);
+}
+
+/* ── Reveal animation ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── FAQ ── */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.38s ease;
+}
+.faq-answer.open { max-height: 400px; }
+
+/* ── Badge ── */
+.badge-gold {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--border-gold);
+  background: var(--gold-dim);
+  padding: 5px 12px;
+  display: inline-block;
+}
+
+/* ── Step number ── */
+.step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.4;
+}
+
+/* ── HR gold line ── */
+.hr-gold {
+  border: none;
+  height: 1px;
+  background: var(--border-gold);
+  margin: 0;
+}
